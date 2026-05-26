@@ -1826,6 +1826,7 @@ function FormBuilder({ initialForm, onClose, onSave, userTemplates, onToast }) {
     created: new Date().toISOString(),
   });
   const [activeTab, setActiveTab] = useState('fields');
+  const [showIconPicker, setShowIconPicker] = useState(false);
 
   const applyTemplate = (tpl) => {
     const cloned = JSON.parse(JSON.stringify(tpl));
@@ -1946,7 +1947,6 @@ function FormBuilder({ initialForm, onClose, onSave, userTemplates, onToast }) {
 
   // Step 2: build with 4 tabs
   const totalFields = (form.sections || []).reduce((s, sec) => s + (sec.fields || []).length, 0);
-  const [showIconPicker, setShowIconPicker] = useState(false);
   return (
     <>
       <div className="flex items-center justify-between p-5 border-b border-[var(--ink)]/10 bg-gradient-to-l from-[var(--paper-warm)] to-[var(--paper)]">
